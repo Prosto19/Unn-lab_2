@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.Comparator;
 
-public class Program  implements Iterable<Comand> { //Iterable - стандартный интерфейс для обьектов,элементы которых можно переибрат
+public class    Program  implements Iterable<Comand> { //Iterable - стандартный интерфейс для обьектов,элементы которых можно переибрат
 
     private ArrayList<Comand> commands = new ArrayList<>();
 

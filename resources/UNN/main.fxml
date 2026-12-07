@@ -1,0 +1,83 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="UNN.Controller"
+      spacing="10"
+      prefWidth="950"
+      prefHeight="730">
+
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <Label text="Эмулятор процессора"/>
+
+    <HBox spacing="12">
+
+        <VBox spacing="8" prefWidth="450">
+            <Label text="Команды программы"/>
+
+            <ListView fx:id="commandList" prefHeight="250"/>
+
+            <HBox spacing="6">
+                <TextField fx:id="commandInput"
+                           prefWidth="310"/>
+                <Button text="Добавить" onAction="#addCommand"/>
+            </HBox>
+
+            <HBox spacing="6">
+                <Button text="Удалить" onAction="#removeCommand"/>
+                <Button text="Вверх" onAction="#moveUp"/>
+                <Button text="Вниз" onAction="#moveDown"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="8" prefWidth="450">
+            <Label text="Регистры"/>
+
+            <Label fx:id="registers"
+                   text="a = 0   b = 0   c = 0   d = 0"/>
+
+            <Label text="Память процессора"/>
+
+            <TextArea fx:id="memory"
+                      editable="false"
+                      prefHeight="280"/>
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Шаг" onAction="#step"/>
+        <Button text="Сброс" onAction="#reset"/>
+        <Label fx:id="status" text="Готово"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Label text="Статистика Stream API"/>
+        <Label text="Регистр:"/>
+        <ComboBox fx:id="registerFilter" prefWidth="80"/>
+        <Button text="Обновить" onAction="#showStatistics"/>
+    </HBox>
+
+    <TextArea fx:id="statsArea"
+              editable="false"
+              prefHeight="210"/>
+
+    <Label text="Вывод print"/>
+
+    <TextArea fx:id="output"
+              editable="false"
+              prefHeight="80"/>
+
+</VBox>
+
